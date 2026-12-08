@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Planova dashboard — plan your day, track goals, build habits, and live with clarity." />
+  <title>Planova — Your Planning Space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+</head>
+<body class="app-body">
+  <!-- Ambient background (subtle) -->
+  <div class="ambient-bg ambient-bg-app" aria-hidden="true">
+    <canvas class="ambient-canvas" id="ambientCanvas"></canvas>
+    <div class="ambient-orb orb-a"></div>
+    <div class="ambient-orb orb-b"></div>
+    <div class="ambient-grain"></div>
+    <div class="ambient-glow-line"></div>
+    <div class="ambient-glow-line ambient-glow-line-b"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a class="brand sidebar-brand" href="index.html" aria-label="Planova home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/><path d="M16.5 3.5 19 6"/></svg>
+          </span>
+          <span class="brand-name">Planova</span>
+        </a>
+        <button class="icon-btn sidebar-close-mobile" id="sidebarClose" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <p class="sidebar-section-label">Workspace</p>
+        <button class="sidebar-link active" data-page="dashboard">
+          <span class="sidebar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+          <span>Dashboard</span>
+        </button>
+        <button class="sidebar-link" data-page="planner">
+          <span class="sidebar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3Z"/><path d="M19 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1Z"/></svg></span>
+          <span>AI Planner</span>
+        </button>
+        <button class="sidebar-link" data-page="goals">
+          <span class="sidebar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></span>
+          <span>Goals</span>
+        </button>
+        <button class="sidebar-link" data-page="tasks">
+          <span class="sidebar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2 2 4-5"/><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg></span>
+          <span>Tasks</span>
+        </button>
+        <button class="sidebar-link" data-page="habits">
+          <span class="sidebar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20a8 8 0 1 0-8-8"/><path d="M12 6v6l4 2"/><path d="M4 16l2 2 4-4"/></svg></span>
+          <span>Habits</span>
+        </button>
+        <button class="sidebar-link" data-page="calendar">
+          <span class="sidebar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7V3m8 4V3M4 9h16M5 6h14a1 1 0 0 1 1 1v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a1 1 0 0 1 1-1Z"/></svg></span>
+          <span>Calendar</span>
+        </button>
+        <button class="sidebar-link" data-page="insights">
+          <span class="sidebar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-7"/></svg></span>
+          <span>Insights</span>
+        </button>
+
+        <p class="sidebar-section-label">Personal</p>
+        <button class="sidebar-link" data-page="settings">
+          <span class="sidebar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 1-2 .06l-.16-.09a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.2a2 2 0 0 1-1 1.72l-.15.1a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.16-.1a2 2 0 0 1 2 .07l.15.08a2 2 0 0 1 1 1.74V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.74l.15-.08a2 2 0 0 1 2-.07l.16.1a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.2a2 2 0 0 1 1-1.72l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.16.09a2 2 0 0 1-2-.06l-.15-.09a2 2 0 0 1-1-1.74V4a2 2 0 0 0-2-2Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-user">
+          <div class="user-avatar" id="sidebarAvatar">A</div>
+          <div class="sidebar-user-meta">
+            <span class="sidebar-user-name" id="sidebarUserName">Alex</span>
+            <span class="sidebar-user-email" id="sidebarUserEmail">alex@planova.app</span>
+          </div>
+        </div>
+        <button class="sidebar-logout" id="logoutBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+          <span>Log out</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+    <!-- Main -->
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-sidebar-toggle" id="mobileSidebarToggle" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          </button>
+          <div class="topbar-breadcrumb">
+            <span class="topbar-breadcrumb-root">Planova</span>
+            <span class="topbar-breadcrumb-sep">/</span>
+            <span class="topbar-breadcrumb-current" id="topbarPageName">Dashboard</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-date" id="topbarDate"></div>
+          <button class="btn-icon topbar-quick-add" id="quickAddBtn" aria-label="Quick add task" title="Quick add task">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <button class="topbar-avatar" id="topbarAvatar" aria-label="Open settings">
+            <span id="topbarAvatarInitials">A</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="app-content">
+
+        <!-- ==================== DASHBOARD ==================== -->
+        <section class="page" id="page-dashboard">
+          <div class="page-header page-header-row">
+            <div>
+              <p class="eyebrow" id="dashGreetingEyebrow">Your day at a glance</p>
+              <h1 class="page-title">Good morning, <span class="italic" id="dashName">Alex</span>.</h1>
+              <p class="page-subtitle" id="dashSubtitle">Here’s a calm view of your day and what matters most.</p>
+            </div>
+            <div class="page-header-actions">
+              <span class="live-clock" id="liveClock">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>
+                <span id="liveClockText">00:00</span>
+              </span>
+              <button class="btn btn-primary btn-sm" id="dashPlanBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3Z"/></svg>
+                Plan my day
+              </button>
+            </div>
+          </div>
+
+          <div class="dash-stats">
+            <div class="stat-card panel">
+              <div class="stat-card-top">
+                <span class="stat-label">Tasks today</span>
+                <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2 2 4-5"/><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg></span>
+              </div>
+              <div class="stat-value" id="statTasksValue">0</div>
+              <p class="stat-note" id="statTasksNote">completed</p>
+              <div class="progress-track stat-progress"><div class="progress-fill" id="statTasksBar" style="width:0%"></div></div>
+            </div>
+            <div class="stat-card panel">
+              <div class="stat-card-top">
+                <span class="stat-label">Goal progress</span>
+                <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></span>
+              </div>
+              <div class="stat-value" id="statGoalsValue">0%</div>
+              <p class="stat-note" id="statGoalsNote">average across goals</p>
+              <div class="progress-track stat-progress"><div class="progress-fill" id="statGoalsBar" style="width:0%"></div></div>
+            </div>
+            <div class="stat-card panel">
+              <div class="stat-card-top">
+                <span class="stat-label">Habits</span>
+                <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20a8 8 0 1 0-8-8"/><path d="M12 6v6l4 2"/></svg></span>
+              </div>
+              <div class="stat-value" id="statHabitsValue">0/0</div>
+              <p class="stat-note" id="statHabitsNote">done today</p>
+              <div class="progress-track stat-progress"><div class="progress-fill" id="statHabitsBar" style="width:0%"></div></div>
+            </div>
+            <div class="stat-card panel">
+              <div class="stat-card-top">
+                <span class="stat-label">Focus for today</span>
+                <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3Z"/></svg></span>
+              </div>
+              <div class="stat-value stat-value-text" id="statFocusValue">Find your focus</div>
+              <p class="stat-note" id="statFocusNote">Your next meaningful step</p>
+            </div>
+          </div>
+
+          <div class="dash-grid">
+            <div class="panel panel-pad dash-today">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Today's priorities</p>
+                  <h2 class="panel-title">What deserves your attention</h2>
+                </div>
+                <button class="btn btn-ghost btn-sm" id="dashViewAllTasks">View all</button>
+              </div>
+              <div class="task-list" id="dashTaskList">
+                <!-- rendered by JS -->
+              </div>
+            </div>
+
+            <div class="panel panel-pad dash-progress">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Weekly rhythm</p>
+                  <h2 class="panel-title">Your momentum</h2>
+                </div>
+                <span class="pill pill-accent" id="dashWeekLabel">This week</span>
+              </div>
+              <div class="weekly-chart" id="dashWeeklyChart">
+                <!-- bars rendered by JS -->
+              </div>
+              <div class="chart-legend">
+                <span><span class="legend-dot"></span>Tasks completed</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-grid dash-grid-bottom">
+            <div class="panel panel-pad">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Goals in motion</p>
+                  <h2 class="panel-title">Progress that feels good</h2>
+                </div>
+                <button class="btn btn-ghost btn-sm" id="dashViewGoals">All goals</button>
+              </div>
+              <div class="dash-goals-list" id="dashGoalsList"></div>
+            </div>
+
+            <div class="panel panel-pad">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Habits today</p>
+                  <h2 class="panel-title">Small rituals, big impact</h2>
+                </div>
+                <button class="btn btn-ghost btn-sm" id="dashViewHabits">All habits</button>
+              </div>
+              <div class="dash-habits-list" id="dashHabitsList"></div>
+            </div>
+          </div>
+
+          <div class="dash-quote panel">
+            <div class="dash-quote-inner">
+              <div class="dash-quote-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+              </div>
+              <div>
+                <p class="dash-quote-text" id="dashQuote">"Focus on being productive instead of busy."</p>
+                <p class="dash-quote-author" id="dashQuoteAuthor">— A gentle reminder</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- ==================== AI PLANNER ==================== -->
+        <section class="page" id="page-planner" hidden>
+          <div class="page-header page-header-row">
+            <div>
+              <p class="eyebrow">AI Planner</p>
+              <h1 class="page-title">Design your <span class="italic">perfect day.</span></h1>
+              <p class="page-subtitle">Tell Planova what you want to accomplish, and we’ll craft a thoughtful plan around your time and priorities.</p>
+            </div>
+            <div class="page-header-actions">
+              <span class="pill pill-accent"><span class="pill-dot"></span>AI-powered demo</span>
+            </div>
+          </div>
+
+          <div class="planner-layout">
+            <div class="panel panel-pad planner-form-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Your intentions</p>
+                  <h2 class="panel-title">What would you like to focus on?</h2>
+                </div>
+              </div>
+
+              <form id="plannerForm" class="planner-form" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="plannerGoals">Your goals or priorities for today</label>
+                  <textarea class="textarea" id="plannerGoals" rows="4" placeholder="For example: finish my presentation, go for a run, read for 30 minutes, and reply to important emails..."></textarea>
+                  <p class="form-error" id="plannerGoalsError"></p>
+                </div>
+
+                <div class="field-row">
+                  <div class="form-group">
+                    <label class="form-label" for="plannerTime">Available time</label>
+                    <select class="select" id="plannerTime">
+                      <option value="2">2 hours (a short focused window)</option>
+                      <option value="4">4 hours (a half day)</option>
+                      <option value="6" selected>6 hours (a full, productive day)</option>
+                      <option value="8">8 hours (a deep work day)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="plannerEnergy">Energy level</label>
+                    <select class="select" id="plannerEnergy">
+                      <option value="calm">Calm &amp; steady</option>
+                      <option value="balanced" selected>Balanced</option>
+                      <option value="energized">Energized &amp; ready</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="plannerFocus">Primary focus area</label>
+                  <select class="select" id="plannerFocus">
+                    <option value="balanced">A balanced day</option>
+                    <option value="career">Career &amp; work</option>
+                    <option value="personal">Personal growth</option>
+                    <option value="health">Health &amp; wellness</option>
+                    <option value="education">Learning &amp; study</option>
+                  </select>
+                </div>
+
+                <div class="planner-form-actions">
+                  <button type="submit" class="btn btn-primary" id="generatePlanBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3Z"/></svg>
+                    Generate my plan
+                  </button>
+                  <p class="planner-form-note" id="plannerFormNote">Uses your connected AI when enabled, or a local smart planner as a fallback.</p>
+                </div>
+              </form>
+            </div>
+
+            <div class="panel panel-pad planner-result-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Your personalized plan</p>
+                  <h2 class="panel-title">A day designed with intention</h2>
+                </div>
+                <div class="planner-result-actions">
+                  <button class="btn btn-ghost btn-sm" id="regeneratePlanBtn" disabled>Regenerate</button>
+                </div>
+              </div>
+
+              <div class="planner-loading" id="plannerLoading" aria-hidden="true">
+                <div class="planner-loading-orb">
+                  <span></span><span></span><span></span>
+                </div>
+                <p class="planner-loading-title">Crafting your plan...</p>
+                <p class="planner-loading-text">Balancing your priorities with a calm, realistic rhythm.</p>
+              </div>
+
+              <div class="planner-result" id="plannerResult">
+                <div class="planner-empty" id="plannerEmpty">
+                  <div class="empty-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3Z"/></svg>
+                  </div>
+                  <h3 class="empty-title">Your plan will appear here</h3>
+                  <p class="empty-text">Share your goals and available time, and Planova will create a balanced schedule you can actually follow.</p>
+                </div>
+                <div class="planner-plan" id="plannerPlan" hidden>
+                  <div class="planner-summary" id="plannerSummary"></div>
+                  <div class="planner-timeline" id="plannerTimeline"></div>
+                  <div class="planner-footer">
+                    <button class="btn btn-outline btn-sm" id="savePlanAsTasksBtn">Add plan to my tasks</button>
+                    <p class="planner-saved-note" id="plannerSavedNote"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== GOALS ==================== -->
+        <section class="page" id="page-goals" hidden>
+          <div class="page-header page-header-row">
+            <div>
+              <p class="eyebrow">Goals</p>
+              <h1 class="page-title">Dream it. <span class="italic">Plan it.</span></h1>
+              <p class="page-subtitle">Set meaningful goals, track your progress, and celebrate every milestone along the way.</p>
+            </div>
+            <div class="page-header-actions">
+              <button class="btn btn-primary btn-sm" id="addGoalBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                New goal
+              </button>
+            </div>
+          </div>
+
+          <div class="goals-summary" id="goalsSummary">
+            <div class="mini-stat panel"><span class="mini-stat-label">Total goals</span><span class="mini-stat-value" id="goalsTotal">0</span></div>
+            <div class="mini-stat panel"><span class="mini-stat-label">In progress</span><span class="mini-stat-value" id="goalsInProgress">0</span></div>
+            <div class="mini-stat panel"><span class="mini-stat-label">Completed</span><span class="mini-stat-value" id="goalsCompleted">0</span></div>
+            <div class="mini-stat panel"><span class="mini-stat-label">Average progress</span><span class="mini-stat-value" id="goalsAvg">0%</span></div>
+          </div>
+
+          <div class="filter-bar panel">
+            <div class="filter-group">
+              <label class="filter-label" for="goalCategoryFilter">Category</label>
+              <select class="select filter-select" id="goalCategoryFilter">
+                <option value="all">All categories</option>
+                <option value="career">Career</option>
+                <option value="education">Education</option>
+                <option value="health">Health</option>
+                <option value="finance">Finance</option>
+                <option value="personal">Personal Growth</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label class="filter-label" for="goalSort">Sort by</label>
+              <select class="select filter-select" id="goalSort">
+                <option value="newest">Newest first</option>
+                <option value="deadline">Deadline</option>
+                <option value="progress">Progress</option>
+                <option value="priority">Priority</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="goals-grid" id="goalsGrid"></div>
+        </section>
+
+        <!-- ==================== TASKS ==================== -->
+        <section class="page" id="page-tasks" hidden>
+          <div class="page-header page-header-row">
+            <div>
+              <p class="eyebrow">Tasks</p>
+              <h1 class="page-title">Your day, <span class="italic">in focus.</span></h1>
+              <p class="page-subtitle">Capture what needs to be done, prioritize with care, and enjoy the satisfaction of progress.</p>
+            </div>
+            <div class="page-header-actions">
+              <button class="btn btn-primary btn-sm" id="addTaskBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                New task
+              </button>
+            </div>
+          </div>
+
+          <div class="goals-summary">
+            <div class="mini-stat panel"><span class="mini-stat-label">All tasks</span><span class="mini-stat-value" id="tasksTotal">0</span></div>
+            <div class="mini-stat panel"><span class="mini-stat-label">Completed</span><span class="mini-stat-value" id="tasksDone">0</span></div>
+            <div class="mini-stat panel"><span class="mini-stat-label">Pending</span><span class="mini-stat-value" id="tasksPending">0</span></div>
+            <div class="mini-stat panel"><span class="mini-stat-label">Overdue</span><span class="mini-stat-value" id="tasksOverdue">0</span></div>
+          </div>
+
+          <div class="filter-bar panel task-filter-bar">
+            <div class="filter-group filter-search">
+              <label class="filter-label" for="taskSearch">Search</label>
+              <div class="input-wrap">
+                <span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+                <input class="input has-icon" type="text" id="taskSearch" placeholder="Search tasks..." />
+              </div>
+            </div>
+            <div class="filter-group">
+              <label class="filter-label" for="taskStatusFilter">Status</label>
+              <select class="select filter-select" id="taskStatusFilter">
+                <option value="all">All tasks</option>
+                <option value="pending">Pending</option>
+                <option value="completed">Completed</option>
+                <option value="overdue">Overdue</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label class="filter-label" for="taskPriorityFilter">Priority</label>
+              <select class="select filter-select" id="taskPriorityFilter">
+                <option value="all">All priorities</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label class="filter-label" for="taskSort">Sort by</label>
+              <select class="select filter-select" id="taskSort">
+                <option value="date">Date</option>
+                <option value="priority">Priority</option>
+                <option value="created">Newest</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="panel panel-pad">
+            <div class="panel-head">
+              <div>
+                <p class="panel-kicker">Task list</p>
+                <h2 class="panel-title">Everything on your plate</h2>
+              </div>
+              <span class="muted small" id="taskListCount">0 tasks</span>
+            </div>
+            <div class="task-list task-list-full" id="taskList"></div>
+          </div>
+        </section>
+
+        <!-- ==================== HABITS ==================== -->
+        <section class="page" id="page-habits" hidden>
+          <div class="page-header page-header-row">
+            <div>
+              <p class="eyebrow">Habits</p>
+              <h1 class="page-title">Small rituals, <span class="italic">lasting change.</span></h1>
+              <p class="page-subtitle">Build habits that support the life you want, one gentle day at a time.</p>
+            </div>
+            <div class="page-header-actions">
+              <button class="btn btn-primary btn-sm" id="addHabitBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                New habit
+              </button>
+            </div>
+          </div>
+
+          <div class="habits-layout">
+            <div class="panel panel-pad">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Today's rituals</p>
+                  <h2 class="panel-title">Your habits for today</h2>
+                </div>
+                <span class="pill pill-accent" id="habitsTodayPill">0/0 done</span>
+              </div>
+              <div class="habit-today-list" id="habitTodayList"></div>
+            </div>
+
+            <div class="panel panel-pad">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">This week</p>
+                  <h2 class="panel-title">Weekly consistency</h2>
+                </div>
+                <span class="muted small" id="habitWeekRange"></span>
+              </div>
+              <div class="habit-week" id="habitWeekGrid"></div>
+            </div>
+          </div>
+
+          <div class="panel panel-pad">
+            <div class="panel-head">
+              <div>
+                <p class="panel-kicker">All habits</p>
+                <h2 class="panel-title">Your ritual library</h2>
+              </div>
+            </div>
+            <div class="habit-cards" id="habitCards"></div>
+          </div>
+        </section>
+        <!-- ==================== CALENDAR ==================== -->
+        <section class="page" id="page-calendar" hidden>
+          <div class="page-header page-header-row">
+            <div>
+              <p class="eyebrow">Calendar</p>
+              <h1 class="page-title">See the <span class="italic">bigger picture.</span></h1>
+              <p class="page-subtitle">Plan ahead with a clear view of your tasks, goals, and important moments.</p>
+            </div>
+            <div class="page-header-actions">
+              <div class="segmented" id="calendarViewToggle">
+                <button class="segmented-btn active" data-cal-view="month">Month</button>
+                <button class="segmented-btn" data-cal-view="week">Week</button>
+              </div>
+              <button class="btn btn-primary btn-sm" id="addEventBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                Add event
+              </button>
+            </div>
+          </div>
+
+          <div class="calendar-layout">
+            <div class="panel panel-pad calendar-main">
+              <div class="calendar-top">
+                <div class="calendar-month-label">
+                  <h2 class="panel-title" id="calendarMonthLabel">Month Year</h2>
+                  <p class="muted small" id="calendarSubLabel">Plan your days with ease</p>
+                </div>
+                <div class="calendar-nav">
+                  <button class="btn-icon" id="calPrev" aria-label="Previous">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                  </button>
+                  <button class="btn btn-ghost btn-sm" id="calToday">Today</button>
+                  <button class="btn-icon" id="calNext" aria-label="Next">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="calendar-grid" id="calendarGrid"></div>
+              <div class="calendar-week" id="calendarWeek" hidden></div>
+            </div>
+
+            <div class="panel panel-pad calendar-side">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Selected day</p>
+                  <h2 class="panel-title" id="selectedDayLabel">Today</h2>
+                </div>
+              </div>
+              <p class="muted small" id="selectedDayFull" style="margin-bottom: 18px;"></p>
+              <div class="day-agenda" id="dayAgenda"></div>
+              <button class="btn btn-outline btn-sm btn-full" id="addTaskForDayBtn" style="margin-top: 18px;">Add task for this day</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== INSIGHTS ==================== -->
+        <section class="page" id="page-insights" hidden>
+          <div class="page-header page-header-row">
+            <div>
+              <p class="eyebrow">Insights</p>
+              <h1 class="page-title">See how far you've <span class="italic">come.</span></h1>
+              <p class="page-subtitle">Gentle analytics to help you understand your rhythm and celebrate your consistency.</p>
+            </div>
+            <div class="page-header-actions">
+              <span class="pill pill-neutral" id="insightsRangeLabel">Last 7 days</span>
+            </div>
+          </div>
+
+          <div class="insights-stats">
+            <div class="mini-stat panel"><span class="mini-stat-label">Completion rate</span><span class="mini-stat-value" id="insCompletion">0%</span></div>
+            <div class="mini-stat panel"><span class="mini-stat-label">Tasks completed</span><span class="mini-stat-value" id="insTasksDone">0</span></div>
+            <div class="mini-stat panel"><span class="mini-stat-label">Habit consistency</span><span class="mini-stat-value" id="insHabitRate">0%</span></div>
+            <div class="mini-stat panel"><span class="mini-stat-label">Best streak</span><span class="mini-stat-value" id="insBestStreak">0 days</span></div>
+          </div>
+
+          <div class="insights-grid">
+            <div class="panel panel-pad">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Productivity</p>
+                  <h2 class="panel-title">Tasks completed this week</h2>
+                </div>
+              </div>
+              <div class="insight-chart" id="insightWeekChart"></div>
+            </div>
+
+            <div class="panel panel-pad">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Focus areas</p>
+                  <h2 class="panel-title">Where your energy goes</h2>
+                </div>
+              </div>
+              <div class="insight-bars" id="insightCategoryBars"></div>
+            </div>
+          </div>
+
+          <div class="insights-grid">
+            <div class="panel panel-pad">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Goal progress</p>
+                  <h2 class="panel-title">Your goals at a glance</h2>
+                </div>
+              </div>
+              <div class="insight-goals" id="insightGoals"></div>
+            </div>
+
+            <div class="panel panel-pad">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Reflection</p>
+                  <h2 class="panel-title">A note for you</h2>
+                </div>
+              </div>
+              <div class="reflection-card" id="reflectionCard">
+                <div class="reflection-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-4.5 0-8 3.2-8 7.3 0 2.4 1.2 4.5 3.2 5.8.5.3.8.9.8 1.5V19c0 .6.4 1 1 1h6c.6 0 1-.4 1-1v-1.4c0-.6.3-1.2.8-1.5 2-1.3 3.2-3.4 3.2-5.8 0-4.1-3.5-7.3-8-7.3Z"/><path d="M9 22h6"/></svg>
+                </div>
+                <p class="reflection-text" id="reflectionText">Keep going — every small step counts.</p>
+                <p class="reflection-sub" id="reflectionSub">Your consistency is building something meaningful.</p>
+              </div>
+              <div class="insight-habit-summary" id="insightHabitSummary"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SETTINGS ==================== -->
+        <section class="page" id="page-settings" hidden>
+          <div class="page-header">
+            <div>
+              <p class="eyebrow">Settings</p>
+              <h1 class="page-title">Make Planova <span class="italic">yours.</span></h1>
+              <p class="page-subtitle">Personalize your profile and preferences for a planning experience that fits you.</p>
+            </div>
+          </div>
+
+          <div class="settings-layout">
+            <div class="panel panel-pad settings-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Profile</p>
+                  <h2 class="panel-title">Your information</h2>
+                </div>
+              </div>
+              <div class="settings-profile">
+                <div class="settings-avatar" id="settingsAvatar">A</div>
+                <div class="settings-profile-meta">
+                  <p class="settings-profile-name" id="settingsProfileName">Alex</p>
+                  <p class="settings-profile-email" id="settingsProfileEmail">alex@planova.app</p>
+                </div>
+              </div>
+              <form id="profileForm" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="settingsName">Full name</label>
+                  <input class="input" type="text" id="settingsName" placeholder="Your name" />
+                  <p class="form-error" id="settingsNameError"></p>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="settingsEmail">Email address</label>
+                  <input class="input" type="email" id="settingsEmail" placeholder="you@example.com" />
+                  <p class="form-error" id="settingsEmailError"></p>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Save profile</button>
+                <p class="form-feedback" id="profileFeedback"></p>
+              </form>
+            </div>
+
+            <div class="panel panel-pad settings-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Appearance</p>
+                  <h2 class="panel-title">Theme preferences</h2>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prefTheme">Color theme</label>
+                <select class="select" id="prefTheme">
+                  <option value="beige" selected>Beige Luxury (Default)</option>
+                  <option value="warm-sand">Warm Sand</option>
+                  <option value="soft-ivory">Soft Ivory</option>
+                </select>
+                <p class="form-hint">Planova’s signature palette is designed for a calm, premium feel.</p>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="toggle-row" style="padding:0;border:none;">
+                  <div class="toggle-row-text">
+                    <span class="toggle-row-label">Reduce motion</span>
+                    <span class="toggle-row-desc">Minimize animations for a calmer experience.</span>
+                  </div>
+                  <span class="toggle">
+                    <input type="checkbox" id="prefReduceMotion" />
+                    <span class="toggle-ui"></span>
+                  </span>
+                </label>
+              </div>
+              <p class="form-feedback" id="themeFeedback"></p>
+            </div>
+
+            <div class="panel panel-pad settings-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Preferences</p>
+                  <h2 class="panel-title">Planning preferences</h2>
+                </div>
+              </div>
+              <form id="preferencesForm" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="prefDayStart">Day starts at</label>
+                  <select class="select" id="prefDayStart">
+                    <option value="06:00">6:00 AM</option>
+                    <option value="07:00">7:00 AM</option>
+                    <option value="08:00" selected>8:00 AM</option>
+                    <option value="09:00">9:00 AM</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prefFocus">Default focus block</label>
+                  <select class="select" id="prefFocus">
+                    <option value="30">30 minutes</option>
+                    <option value="45">45 minutes</option>
+                    <option value="60" selected>60 minutes</option>
+                    <option value="90">90 minutes</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prefWeekStart">Week starts on</label>
+                  <select class="select" id="prefWeekStart">
+                    <option value="monday" selected>Monday</option>
+                    <option value="sunday">Sunday</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Save preferences</button>
+                <p class="form-feedback" id="prefFeedback"></p>
+              </form>
+            </div>
+
+            <div class="panel panel-pad settings-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Notifications</p>
+                  <h2 class="panel-title">Gentle reminders</h2>
+                </div>
+              </div>
+              <div class="settings-toggles">
+                <label class="toggle-row">
+                  <div class="toggle-row-text">
+                    <span class="toggle-row-label">Daily reminders</span>
+                    <span class="toggle-row-desc">Get a nudge to plan your day.</span>
+                  </div>
+                  <span class="toggle">
+                    <input type="checkbox" id="notifReminders" checked />
+                    <span class="toggle-ui"></span>
+                  </span>
+                </label>
+                <label class="toggle-row">
+                  <div class="toggle-row-text">
+                    <span class="toggle-row-label">Weekly digest</span>
+                    <span class="toggle-row-desc">A calm summary of your progress.</span>
+                  </div>
+                  <span class="toggle">
+                    <input type="checkbox" id="notifDigest" checked />
+                    <span class="toggle-ui"></span>
+                  </span>
+                </label>
+                <label class="toggle-row">
+                  <div class="toggle-row-text">
+                    <span class="toggle-row-label">Focus alerts</span>
+                    <span class="toggle-row-desc">Reminders during focus blocks.</span>
+                  </div>
+                  <span class="toggle">
+                    <input type="checkbox" id="notifFocus" />
+                    <span class="toggle-ui"></span>
+                  </span>
+                </label>
+              </div>
+              <p class="muted small" style="margin-top: 16px;">Notification preferences are saved for this demo (no real notifications are sent).</p>
+            </div>
+
+            <div class="panel panel-pad settings-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">AI Planner</p>
+                  <h2 class="panel-title">Real AI connection</h2>
+                </div>
+                <span class="pill pill-neutral" id="aiStatusPill">Local mode</span>
+              </div>
+              <p class="muted" style="font-size:14px; line-height:1.8; margin-bottom:18px;">Connect a real AI model to generate personalized plans. Your key is saved only in this browser (localStorage) and sent directly to the endpoint you choose.</p>
+              <div class="form-group">
+                <label class="toggle-row" style="padding:0;border:none;">
+                  <div class="toggle-row-text">
+                    <span class="toggle-row-label">Enable real AI planning</span>
+                    <span class="toggle-row-desc">Use your AI API to generate plans.</span>
+                  </div>
+                  <span class="toggle">
+                    <input type="checkbox" id="aiEnabled" />
+                    <span class="toggle-ui"></span>
+                  </span>
+                </label>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="aiEndpoint">API endpoint (OpenAI-compatible)</label>
+                <input class="input" type="url" id="aiEndpoint" placeholder="https://api.openai.com/v1/chat/completions" />
+                <p class="form-hint">Works with OpenAI-compatible chat completions endpoints.</p>
+              </div>
+              <div class="field-row">
+                <div class="form-group">
+                  <label class="form-label" for="aiModel">Model</label>
+                  <input class="input" type="text" id="aiModel" placeholder="gpt-4o-mini" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="aiKey">API key</label>
+                  <input class="input" type="password" id="aiKey" placeholder="sk-..." />
+                </div>
+              </div>
+              <div class="settings-account-actions">
+                <button class="btn btn-primary btn-sm" id="saveAiBtn" type="button">Save AI settings</button>
+                <button class="btn btn-outline btn-sm" id="testAiBtn" type="button">Test connection</button>
+              </div>
+              <p class="form-feedback" id="aiFeedback"></p>
+            </div>
+
+            <div class="panel panel-pad settings-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Account</p>
+                  <h2 class="panel-title">Account &amp; data</h2>
+                </div>
+              </div>
+              <p class="muted" style="font-size: 14px; line-height: 1.8; margin-bottom: 18px;">Planova stores your data locally in this browser. You can export it, clear it, or sign out at any time.</p>
+              <div class="settings-account-actions">
+                <button class="btn btn-outline btn-sm" id="exportDataBtn">Export my data</button>
+                <button class="btn btn-ghost btn-sm danger-text" id="resetDataBtn">Clear all data</button>
+              </div>
+              <p class="form-feedback" id="accountFeedback"></p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- TASK MODAL -->
+  <div class="modal" id="taskModal" aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="taskModalTitle">New task</h2>
+          <p class="modal-sub">Add something meaningful to your day.</p>
+        </div>
+        <button class="icon-btn" data-modal-close aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <form id="taskForm" novalidate>
+        <input type="hidden" id="taskId" />
+        <div class="form-group">
+          <label class="form-label" for="taskTitle">Task title</label>
+          <input class="input" type="text" id="taskTitle" placeholder="What would you like to accomplish?" required />
+          <p class="form-error" id="taskTitleError"></p>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="taskDescription">Description <span class="optional">(optional)</span></label>
+          <textarea class="textarea" id="taskDescription" rows="3" placeholder="Add a note or detail..."></textarea>
+        </div>
+        <div class="field-row">
+          <div class="form-group">
+            <label class="form-label" for="taskDate">Date</label>
+            <input class="input" type="date" id="taskDate" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="taskTime">Time <span class="optional">(optional)</span></label>
+            <input class="input" type="time" id="taskTime" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="form-group">
+            <label class="form-label" for="taskCategory">Category</label>
+            <select class="select" id="taskCategory">
+              <option value="personal">Personal Growth</option>
+              <option value="career">Career</option>
+              <option value="health">Health</option>
+              <option value="education">Education</option>
+              <option value="finance">Finance</option>
+              <option value="home">Home</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="taskPriority">Priority</label>
+            <select class="select" id="taskPriority">
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" data-modal-close>Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveTaskBtn">Save task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- GOAL MODAL -->
+  <div class="modal" id="goalModal" aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="goalModalTitle">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="goalModalTitle">New goal</h2>
+          <p class="modal-sub">Define something meaningful to work toward.</p>
+        </div>
+        <button class="icon-btn" data-modal-close aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <form id="goalForm" novalidate>
+        <input type="hidden" id="goalId" />
+        <div class="form-group">
+          <label class="form-label" for="goalTitle">Goal title</label>
+          <input class="input" type="text" id="goalTitle" placeholder="What do you want to achieve?" required />
+          <p class="form-error" id="goalTitleError"></p>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="goalDescription">Description <span class="optional">(optional)</span></label>
+          <textarea class="textarea" id="goalDescription" rows="3" placeholder="Why does this goal matter to you?"></textarea>
+        </div>
+        <div class="field-row">
+          <div class="form-group">
+            <label class="form-label" for="goalCategory">Category</label>
+            <select class="select" id="goalCategory">
+              <option value="personal">Personal Growth</option>
+              <option value="career">Career</option>
+              <option value="health">Health</option>
+              <option value="education">Education</option>
+              <option value="finance">Finance</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="goalPriority">Priority</label>
+            <select class="select" id="goalPriority">
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="form-group">
+            <label class="form-label" for="goalDeadline">Deadline</label>
+            <input class="input" type="date" id="goalDeadline" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="goalProgress">Progress (%)</label>
+            <input class="input" type="number" id="goalProgress" min="0" max="100" value="0" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="goalMilestones">Milestones <span class="optional">(one per line)</span></label>
+          <textarea class="textarea" id="goalMilestones" rows="3" placeholder="Define the first step&#10;Reach the halfway point&#10;Complete the goal"></textarea>
+          <p class="form-hint">Milestones help you break a big goal into small, doable steps.</p>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" data-modal-close>Cancel</button>
+          <button type="submit" class="btn btn-primary">Save goal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- HABIT MODAL -->
+  <div class="modal" id="habitModal" aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-card sm" role="dialog" aria-modal="true" aria-labelledby="habitModalTitle">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="habitModalTitle">New habit</h2>
+          <p class="modal-sub">Create a small ritual you'll want to keep.</p>
+        </div>
+        <button class="icon-btn" data-modal-close aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <form id="habitForm" novalidate>
+        <input type="hidden" id="habitId" />
+        <div class="form-group">
+          <label class="form-label" for="habitName">Habit name</label>
+          <input class="input" type="text" id="habitName" placeholder="e.g. Morning journaling" required />
+          <p class="form-error" id="habitNameError"></p>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="habitDescription">Description <span class="optional">(optional)</span></label>
+          <input class="input" type="text" id="habitDescription" placeholder="A short note about this habit" />
+        </div>
+        <div class="form-group">
+          <span class="form-label">Frequency</span>
+          <div class="day-picker" id="habitDays">
+            <label class="day-pill"><input type="checkbox" value="mon" checked /><span>Mon</span></label>
+            <label class="day-pill"><input type="checkbox" value="tue" checked /><span>Tue</span></label>
+            <label class="day-pill"><input type="checkbox" value="wed" checked /><span>Wed</span></label>
+            <label class="day-pill"><input type="checkbox" value="thu" checked /><span>Thu</span></label>
+            <label class="day-pill"><input type="checkbox" value="fri" checked /><span>Fri</span></label>
+            <label class="day-pill"><input type="checkbox" value="sat" checked /><span>Sat</span></label>
+            <label class="day-pill"><input type="checkbox" value="sun" checked /><span>Sun</span></label>
+          </div>
+          <p class="form-error" id="habitDaysError"></p>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" data-modal-close>Cancel</button>
+          <button type="submit" class="btn btn-primary">Save habit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- EVENT MODAL -->
+  <div class="modal" id="eventModal" aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-card sm" role="dialog" aria-modal="true" aria-labelledby="eventModalTitle">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="eventModalTitle">New event</h2>
+          <p class="modal-sub">Add a moment worth remembering.</p>
+        </div>
+        <button class="icon-btn" data-modal-close aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <form id="eventForm" novalidate>
+        <input type="hidden" id="eventId" />
+        <div class="form-group">
+          <label class="form-label" for="eventTitle">Event title</label>
+          <input class="input" type="text" id="eventTitle" placeholder="Event name" required />
+          <p class="form-error" id="eventTitleError"></p>
+        </div>
+        <div class="field-row">
+          <div class="form-group">
+            <label class="form-label" for="eventDate">Date</label>
+            <input class="input" type="date" id="eventDate" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="eventTime">Time <span class="optional">(optional)</span></label>
+            <input class="input" type="time" id="eventTime" />
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" data-modal-close>Cancel</button>
+          <button type="submit" class="btn btn-primary">Save event</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CONFIRM MODAL -->
+  <div class="modal" id="confirmModal" aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-card sm" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="confirmModalTitle">Are you sure?</h2>
+          <p class="modal-sub" id="confirmModalText">This action cannot be undone.</p>
+        </div>
+      </div>
+      <div class="modal-foot" style="border-top: none; padding-top: 0; margin-top: 10px;">
+        <button type="button" class="btn btn-ghost" data-modal-close>Cancel</button>
+        <button type="button" class="btn btn-primary" id="confirmModalOk">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ambient.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
